@@ -1,0 +1,7 @@
+{
+  "typescript.preferences.autoImportSpecifierExcludeRegexes": [
+    "@radix-ui",
+    "next/router"
+  ],
+  "typescript.suggest.autoImports": true,
+}

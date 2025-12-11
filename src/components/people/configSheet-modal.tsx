@@ -11,7 +11,7 @@ import { Label } from '@/components/ui/label'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 
 // 🔒 Webhook interno (no editable)
-const INTERNAL_WEBHOOK_URL = 'https://sofactia.app.n8n.cloud/webhook/sync-data'
+const INTERNAL_WEBHOOK_URL = 'https://unydos.app.n8n.cloud/webhook/sync-data'
 
 // LocalStorage keys
 const STORAGE_SEGOVIA = 'sheet-url-segovia'

@@ -107,7 +107,7 @@ const DEFAULT_COLUMNS: ColumnConfig[] = [
 ]
 
 const STORAGE_KEY = 'people-table-columns'
-const WEBHOOK_URL = 'https://soportesofactia.app.n8n.cloud/webhook/sync-data'
+const WEBHOOK_URL = 'https://unydos.app.n8n.cloud/webhook/sync-data'
 
 export function PeopleCard() {
   const { loading, error, rows, getData } = useGetData()

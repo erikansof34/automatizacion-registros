@@ -300,14 +300,39 @@ export function PeopleCard() {
 
   // Handler simplificado para descargar
   const handleDownload = () => {
-    const datosExcel = selectedRows.map((r) => procesarRegistro(r, nivel, false))
+  const datosExcel = selectedRows.map((r) => {
+    const registro = procesarRegistro(r, nivel, false)
 
-    const worksheet = XLSX.utils.json_to_sheet(datosExcel)
-    const workbook = XLSX.utils.book_new()
+    const {
+      sheetSegovia,
+      sheetMarmato,
+      Fecha,
+      Nivel,
+      Contrato,
+      Cargo,
+      mes,
+      fecha,
+      ...registroLimpio
+    } = registro
 
-    XLSX.utils.book_append_sheet(workbook, worksheet, 'Usuarios del Día')
-    XLSX.writeFile(workbook, 'usuarios_hoy.xlsx')
-  }
+    return registroLimpio
+  })
+
+  const worksheet = XLSX.utils.json_to_sheet(datosExcel)
+  const workbook = XLSX.utils.book_new()
+
+  XLSX.utils.book_append_sheet(workbook, worksheet, 'Usuarios del Día')
+
+  // 📌 Nombre dinámico según nivel
+  const nombreArchivo =
+    nivel.toLowerCase() === 'marmato'
+      ? 'Marmato.xlsx'
+      : nivel.toLowerCase() === 'segovia'
+      ? 'Segovia.xlsx'
+      : 'usuarios_hoy.xlsx'
+
+  XLSX.writeFile(workbook, nombreArchivo)
+}
 
   // Handler simplificado para sincronizar con SharePoint
   const handleSyncToSharePoint = async () => {
